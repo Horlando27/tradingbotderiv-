@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <title>LumenTrade - Crypto Trading Platform</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="shortcut icon" href="/static/images/favicon1.png" type="image/png">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #8b5cf6;
+      --accent: #06b6d4;
+      --dark: #0f172a;
+      --darker: #0b1120;
+      --light: #f8fafc;
+      --gray: #64748b;
+      --success: #10b981;
+      --gradient-primary: linear-gradient(135deg, var(--primary), var(--secondary));
+      --gradient-accent: linear-gradient(135deg, var(--accent), var(--secondary));
+      --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 10px 15px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 20px 25px rgba(0, 0, 0, 0.15);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--darker);
+      color: var(--light);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background: radial-gradient(circle at top, #0f172a 0%, #0b1120 100%);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header Styles */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 15px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: var(--shadow-md);
+    }
+
+    .header__list {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .header__logo {
+      height: 50px;
+      transition: var(--transition);
+    }
+
+    .header__logo:hover {
+      transform: scale(1.05);
+    }
+
+    .header__item-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .header__links-item {
+      position: relative;
+    }
+
+    .form-select {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--light);
+      border-radius: 8px;
+      padding: 8px 35px 8px 15px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: var(--transition);
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23f8fafc' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      background-size: 16px 12px;
+    }
+
+    .form-select:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+    }
+
+    .header__links-item--link {
+      color: var(--light);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px 15px;
+      border-radius: 8px;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .header__links-item--link:hover {
+      color: var(--accent);
+    }
+
+    .header__links-item--link::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: var(--transition);
+    }
+
+    .header__links-item--link:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Section */
+    .proofs {
+      padding: 100px 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .proofs::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.1) 0%, transparent 70%);
+      z-index: -1;
+    }
+
+    .proofs_inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .proofs_content {
+      flex: 1;
+      max-width: 600px;
+    }
+
+    .main-title {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      line-height: 1.2;
+      background: linear-gradient(to right, var(--light), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .main-text {
+      font-size: 1.1rem;
+      color: #cbd5e1;
+      margin-bottom: 25px;
+    }
+
+    .proofs-link {
+      display: inline-block;
+      background: var(--gradient-primary);
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 15px 30px;
+      border-radius: 50px;
+      transition: var(--transition);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 1rem;
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .proofs-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--gradient-accent);
+      z-index: -1;
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .proofs-link:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(37, 99, 235, 0.4);
+    }
+
+    .proofs-link:hover::before {
+      opacity: 1;
+    }
+
+    .proofs_img {
+      flex: 1;
+      max-width: 500px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      transform: perspective(1000px) rotateY(-5deg);
+      transition: var(--transition);
+    }
+
+    .proofs_img:hover {
+      transform: perspective(1000px) rotateY(0deg);
+    }
+
+    .proofs_img img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Steps Section */
+    .steps {
+      padding: 80px 0;
+      position: relative;
+    }
+
+    .steps::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(139, 92, 246, 0.3), transparent);
+    }
+
+    .steps_inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .steps_inner-item {
+      flex: 1;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      backdrop-filter: blur(10px);
+    }
+
+    .steps_inner-item:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(139, 92, 246, 0.3);
+    }
+
+    .steps_inner-item-title {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+      color: var(--accent);
+    }
+
+    .steps_inner-btn {
+      display: inline-block;
+      background: var(--gradient-primary);
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 12px 25px;
+      border-radius: 50px;
+      transition: var(--transition);
+      margin-top: 20px;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 15px rgba(37, 99, 235, 0.2);
+    }
+
+    .steps_inner-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 20px rgba(37, 99, 235, 0.3);
+    }
+
+    .steps_inner-title {
+      flex: 1;
+      font-size: 2.5rem;
+      line-height: 1.3;
+      max-width: 500px;
+    }
+
+    .steps_content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .steps_content-item {
+      background: rgba(15, 23, 42, 0.7);
+      border-radius: 20px;
+      padding: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .steps_content-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: var(--gradient-primary);
+      transition: var(--transition);
+    }
+
+    .steps_content-item:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .steps_content-item:hover::before {
+      width: 100%;
+      opacity: 0.1;
+    }
+
+    .steps_content-item-title {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: var(--light);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Partners Section */
+    .partners {
+      padding: 80px 0;
+      background: linear-gradient(45deg, rgba(15, 23, 42, 0.9), rgba(8, 14, 28, 0.9));
+      border-radius: 30px;
+      margin: 60px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .partners::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxjaXJjbGUgY3g9IjIwIiBjeT0iMjAiIHI9IjAuNSIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjA1KSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNwYXR0ZXJuKSIvPjwvc3ZnPg==');
+      opacity: 0.2;
+    }
+
+    .partners_inner {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .partners_inner-wrap {
+      flex: 1;
+    }
+
+    .partners_inner-title {
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      line-height: 1.3;
+    }
+
+    .partners_content {
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 20px;
+      padding: 30px;
+      border: 1px solid rgba(139, 92, 246, 0.2);
+      backdrop-filter: blur(10px);
+    }
+
+    .partners_content-text {
+      margin-bottom: 25px;
+    }
+
+    .partners_content-items {
+      display: flex;
+      gap: 20px;
+      justify-content: space-between;
+    }
+
+    .partners_content-item {
+      flex: 1;
+      text-align: center;
+      background: rgba(30, 41, 59, 0.5);
+      border-radius: 15px;
+      padding: 20px;
+      transition: var(--transition);
+    }
+
+    .partners_content-item:hover {
+      background: rgba(37, 99, 235, 0.2);
+      transform: translateY(-5px);
+    }
+
+    .partners_content-item-text {
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .partners_content-item span {
+      display: block;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--success);
+      background: linear-gradient(to right, var(--accent), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .partners_img {
+      flex: 1;
+      max-width: 500px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .partners_img img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Offer Section */
+    .offer {
+      padding: 80px 0;
+    }
+
+    .offer__title {
+      text-align: center;
+      font-size: 2.8rem;
+      margin-bottom: 60px;
+      position: relative;
+    }
+
+    .offer__title::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: var(--gradient-primary);
+      border-radius: 2px;
+    }
+
+    .offer_span {
+      background: linear-gradient(to right, var(--accent), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .offer_inner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .offer_item {
+      background: rgba(15, 23, 42, 0.7);
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      transition: var(--transition);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+    }
+
+    .offer_item:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(139, 92, 246, 0.3);
+    }
+
+    .offer_item--info {
+      padding: 30px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .offer__item-title {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: var(--light);
+    }
+
+    .offer__item-txt {
+      color: #cbd5e1;
+    }
+
+    .offer__item-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Footer Styles */
+    .footer {
+      padding: 60px 0 30px;
+      background: rgba(8, 14, 28, 0.9);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      position: relative;
+    }
+
+    .footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--primary), transparent);
+    }
+
+    .footer__inner {
+      text-align: center;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .nav-link {
+      color: #94a3b8 !important;
+      text-decoration: none;
+      transition: var(--transition);
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .nav-link:hover {
+      color: var(--accent) !important;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .text-muted {
+      color: #94a3b8 !important;
+    }
+
+    .text-centerfooter-logo--link {
+      color: var(--accent);
+      text-decoration: none;
+      transition: var(--transition);
+      font-weight: 500;
+    }
+
+    .text-centerfooter-logo--link:hover {
+      text-decoration: underline;
+    }
+
+    .bi-telegram, .bi-twitter {
+      margin: 0 10px;
+      font-size: 1.2rem;
+      color: var(--accent);
+      transition: var(--transition);
+    }
+
+    .bi-telegram:hover, .bi-twitter:hover {
+      color: var(--primary);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .proofs_inner, .partners_inner {
+        flex-direction: column;
+      }
+      
+      .steps_inner {
+        flex-direction: column-reverse;
+      }
+      
+      .proofs_content, .partners_inner-wrap, .steps_inner-title {
+        text-align: center;
+        max-width: 100%;
+      }
+      
+      .proofs-link, .steps_inner-btn {
+        margin: 0 auto 20px;
+      }
+      
+      .partners_content-items {
+        flex-direction: column;
+      }
+      
+      .main-title {
+        font-size: 2.5rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header__list {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .main-title {
+        font-size: 2rem;
+      }
+      
+      .steps_inner-title, .partners_inner-title {
+        font-size: 2rem;
+      }
+      
+      .offer__title {
+        font-size: 2.2rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .header__item-links {
+        flex-direction: column;
+        gap: 10px;
+      }
+      
+      .proofs, .steps, .partners, .offer {
+        padding: 60px 0;
+      }
+      
+      .main-title {
+        font-size: 1.8rem;
+      }
+    }
+
+    /* Animations */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .proofs_img {
+      animation: float 6s ease-in-out infinite;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <ul class="header__list">
+        <li class="header__item">
+          <a href="/en/" class="header__links-item--link">
+            <img src="https://cdn-icons-png.flaticon.com/512/6001/6001640.png" alt="LumenTrade Logo" class="header__logo">
+          </a>
+        </li>
+        <li class="header__item">
+          <ul class="header__item-links">
+            <li class="header__links-item dropdown">
+              <form action="/i18n/setlang/" method="post" id="language-selector-form">
+                <input type="hidden" name="csrfmiddlewaretoken" value="9FiHbvFJoMwEqjUURltW3HnSQPSjyxVD0R5AnKV4GFB1qiZSmQxGV0WN3aNoOQCR">
+                <select name="language" class="form-select" onchange="this.form.submit()">
+                  <option value="en" selected>🇬🇧 English</option>
+                  <option value="ru">🇷🇺 Русский</option>
+                  <option value="id">🇮🇩 Bahasa Indonesia</option>
+                </select>
+                <input type="hidden" name="next" value="/en/?ref_id=8401">
+              </form>
+            </li>
+            <li class="header__links-item">
+              <a href="/en/accounts/login/" class="header__links-item--link">Login</a>
+            </li>
+            <li class="header__links-item">
+              <a href="/en/accounts/registration/" class="header__links-item--link">Registration</a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Hero Section -->
+    <section class="proofs">
+      <div class="container">
+        <div class="proofs_inner">
+          <div class="proofs_content">
+            <h3 class="proofs_content-title main-title">
+              LumenTrade - Your reliable assistant in the world of cryptocurrency trading!
+            </h3>
+
+            <p class="proofs_text main-text">
+              With our trading algorithms you will start earning in just a few minutes.
+            </p>
+
+            <p class="proofs_text main-text mb-4">
+              No need to understand charts and settings - everything will be done by artificial intelligence and a team of professional traders!
+            </p>
+
+            <a href="/en/accounts/registration/" class="proofs-link">
+              GET $50 FOR REGISTRATION
+            </a>
+          </div>
+          <picture class="proofs_img">
+            <img src="https://images.unsplash.com/photo-1620336655055-b088f76795a9?q=80&w=1000" alt="Crypto Trading Platform" loading="lazy"/>
+          </picture>
+        </div>
+      </div>
+    </section> 
+
+    <!-- Steps Section -->
+    <section class="steps">
+      <div class="container">
+        <div class="steps_inner">
+          <div class="steps_inner-item">
+            <h3 class="steps_inner-item-title">Registration</h3>
+            <p class="steps_inner-item-text main-text">
+              Create an account in a minute without verification and get a gift of 50$
+            </p>
+            <a href="/en/accounts/registration/" class="steps_inner-btn">
+              GET $50 FOR REGISTRATION
+            </a>
+          </div>
+          <h3 class="steps_inner-title main-title">
+            Just a few steps to your first profit
+          </h3>
+        </div>
+        <div class="steps_content">
+          <div class="steps_content-item">
+            <h3 class="steps_content-item-title">Replenishment</h3>
+            <p class="steps_content-item-text main-text">
+              Top up your balance with cryptocurrency or another method convenient for you.
+            </p>
+          </div>
+          <div class="steps_content-item">
+            <h3 class="steps_content-item-title">Make a profit</h3>
+            <p class="steps_content-item-text main-text">
+              When the balance is above $1, your account is automatically activated.
+            </p>
+          </div>
+          <div class="steps_content-item">
+            <h3 class="steps_content-item-title">
+              Compound percentage
+            </h3>
+            <p class="steps_content-item-text main-text">
+              Profits are accrued daily, and you get income not only from the investment, but also from the profit already accumulated. The snowball effect in action!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section> 
+
+    <!-- Partners Section -->
+    <section class="partners">
+      <div class="container">
+        <div class="partners_inner">
+          <div class="partners_inner-wrap">
+            <h3 class="partners_inner-title main-title">
+              Invite your friends and earn even more.
+            </h3>
+
+            <div class="partners_content">
+              <p class="partners_content-text main-text">
+                Our 3-level affiliate program allows you to earn from each replenishment of your invitees. Get a stable passive income every day!
+              </p>
+              <div class="partners_content-items">
+                <div class="partners_content-item">
+                  <p class="partners_content-item-text">Level 1</p>
+                  <span>10%</span>
+                </div>
+                <div class="partners_content-item">
+                  <p class="partners_content-item-text">Level 2</p>
+                  <span>2%</span>
+                </div>
+                <div class="partners_content-item">
+                  <p class="partners_content-item-text">Level 3</p>
+                  <span>1%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <img class="partners_img" src="https://images.unsplash.com/photo-1633158829875-e5316a358c6f?q=80&w=1000" alt="Affiliate Program" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Offer Section -->
+    <section class="offer">
+      <div class="container">
+        <h2 class="offer__title">
+          How we provide income <span class="offer_span">from 5% per day</span>?
+        </h2>
+        <div class="offer_inner">
+          <div class="offer_item">
+            <div class="offer_item--info">
+              <p class="offer__item-title">
+                Smart algorithms at the core
+              </p>
+              <p class="offer__item-txt">
+                Artificial intelligence trades for you 24/7
+              </p>
+            </div>
+            <img class="offer__item-img" src="https://images.unsplash.com/photo-1677442135722-5fbfade9edf0?q=80&w=1000" alt="AI Trading" loading="lazy"/>
+          </div>
+
+          <div class="offer_item">
+            <div class="offer_item--info">
+              <p class="offer__item-title">
+                Professional Strategies
+              </p>
+              <p class="offer__item-txt">
+                We use only proven income schemes
+              </p>
+            </div>
+            <img class="offer__item-img" src="https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=1000" alt="Trading Strategies" loading="lazy"/>
+          </div>
+
+          <div class="offer_item">
+            <div class="offer_item--info">
+              <p class="offer__item-title">
+                Multi-streaming of profit
+              </p>
+              <p class="offer__item-txt">
+                Profits come from arbitrage, trading and DeFi investments
+              </p>
+            </div>
+            <img class="offer__item-img" src="https://images.unsplash.com/photo-1639762681057-408e52192e55?q=80&w=1000" alt="Profit Streams" loading="lazy"/>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <ul class="nav">
+          <li class="">
+            <a href="/en/dashboard/" class="nav-link px-2 text-muted">
+              Home
+            </a>
+          </li>
+          <li class="">
+            <a href="/en/about/" class="nav-link px-2 text-muted">
+              About
+            </a>
+          </li>
+          <li class="">
+            <a href="/en/faq/" class="nav-link px-2 text-muted">
+              FAQ
+            </a>
+          </li>
+          <li class="">
+            <a href="/en/rules/" class="nav-link px-2 text-muted" target="_blank">
+              Rules
+            </a>
+          </li>
+          <li class="">
+            <a href="/en/dashboard/support/" class="nav-link px-2 text-muted">
+              Technical support
+            </a>
+          </li>
+        </ul>
+        <p class="text-center text-muted">
+          © 2021-2025 AI IO LTD. All Rights Reserved. London WC2X 10NX UK
+        </p>
+        <p class="text-center text-muted">
+          Secure SSL encryption to preserve the confidentiality of personal data and the information exchange process on our website
+        </p>
+        <p class="text-center text-muted">
+          <a href="mailto:support@lumtrade.com" class="__cf_email__">support@lumtrade.com</a> 
+          <a href="https://t.me/+ImA5-jK8_Xw2ZjNi" target="_blank"><i class="bi bi-telegram"></i></a>
+          <i class="bi bi-twitter"></i>
+        </p>
+        <p class="text-center text-muted">
+          <a href="/en/rules/" class="text-centerfooter-logo--link" target="_blank">
+            Terms & Conditions and Privacy Policy
+          </a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+</body>
+</html>
